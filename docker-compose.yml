@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:8080
+    env_file:
+      - .env
+
+  frontend:
+    build: ./fe
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

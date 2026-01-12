@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.gitignore
+.env
+.DS_Store
+*.log
+fe
+.gemini
+.agent
+Dockerfile
+docker-compose.yml
+README.md
