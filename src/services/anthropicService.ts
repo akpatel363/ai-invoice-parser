@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { config } from "../config/env";
 import { invoiceExtractionTool } from "../utils/tools";
+import { InvoiceSchema } from "../validators/invoiceValidator";
 
 const client = new Anthropic({
   apiKey: config.anthropicApiKey,
@@ -39,7 +40,11 @@ export async function extractInvoiceData(pdfBase64: string): Promise<unknown> {
       (block) => block.type === "tool_use",
     );
 
-    return toolUseBlock ? toolUseBlock.input : null;
+    if (toolUseBlock) {
+      return InvoiceSchema.parse(toolUseBlock.input);
+    }
+
+    return null;
   } catch (error) {
     console.error("Error calling Anthropic API:", error);
     throw error;
